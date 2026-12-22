@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: volunteer-shift-hub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: volunteer_shift_hub
+      POSTGRES_USER: volunteer_hub
+      POSTGRES_PASSWORD: volunteer_hub
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U volunteer_hub -d volunteer_shift_hub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
